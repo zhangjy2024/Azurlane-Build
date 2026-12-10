@@ -118,11 +118,11 @@ DOWNLOAD_APKTOOL() {
 # 下载 Mod Patch 文件并解压
 DOWNLOAD_MOD_MENU() {
     local OWNER="JMBQ01"
-    local REPO="azurlane"
-    local FILENAME="MOD_MENU.rar"
+    local REPO="azurlan"
+    local FILENAME="MOD_MENU_3.4.0.zip"
 
     echo "正在下载MOD补丁..."
-    local API_OLD_RESPONSE=$(curl -s "https://api.github.com/repos/${OWNER}/${REPO}/releases/tags/3.2.0")
+    local API_OLD_RESPONSE=$(curl -s "https://api.github.com/repos/${OWNER}/${REPO}/releases/tags/3.4.0")
     local API_RESPONSE=$(curl -s "https://api.github.com/repos/${OWNER}/${REPO}/releases/latest")
     local JMBQ_VERSION=$(echo "${API_RESPONSE}" | jq -r '.tag_name')
 
@@ -147,7 +147,7 @@ DOWNLOAD_MOD_MENU() {
     fi
 
     if command -v 7z &> /dev/null; then
-        7z x -y "${DOWNLOAD_DIR}/${FILENAME}" -o"${DOWNLOAD_DIR}/JMBQ"
+        7z x -y "${DOWNLOAD_DIR}/${FILENAME}" -o"${DOWNLOAD_DIR}/JMBQ01"
     else
         echo "错误: 未找到7z工具，无法解压！"
         exit 1
@@ -183,7 +183,7 @@ DOWNLOAD_MOD_MENU() {
     fi
 
     if command -v 7z &> /dev/null; then
-        7z x -y "${DOWNLOAD_DIR}/${FILENAME}" -o"${DOWNLOAD_DIR}/JMBQ/assets/arch"
+        7z x -y "${DOWNLOAD_DIR}/${FILENAME}" -o"${DOWNLOAD_DIR}/JMBQ01/assets/arch"
     else
         echo "错误: 未找到7z工具，无法解压！"
         exit 1
@@ -194,7 +194,7 @@ DOWNLOAD_MOD_MENU() {
         exit 1
     fi
     echo "JMBQ目录内容:"  
-    ls -la "${DOWNLOAD_DIR}/JMBQ" 2>/dev/null || echo "无法列出目录内容"
+    ls -la "${DOWNLOAD_DIR}/JMBQ01" 2>/dev/null || echo "无法列出目录内容"
 
     echo "JMBQ_VERSION=${JMBQ_VERSION}" >> "${GITHUB_ENV}"
 }
@@ -294,7 +294,7 @@ DELETE_ORGINAL_APK() {
 # 合入MOD
 PATCH_APK() {
     echo "正在合入MOD补丁..."
-    cp -r "${DOWNLOAD_DIR}/JMBQ/assets/." "${DOWNLOAD_DIR}/DECODE_Output/assets/"
+    cp -r "${DOWNLOAD_DIR}/JMBQ01/assets/." "${DOWNLOAD_DIR}/DECODE_Output/assets/"
     if [ $? -ne 0 ]; then
         echo "错误: 复制资源文件失败！"
         exit 1
@@ -307,13 +307,13 @@ PATCH_APK() {
     local NEW_SMALI_DIR="smali_classes${NEW_CLASS_NUM}"
     
     # 移除maxdepth限制，确保能找到所有smali_classes目录
-    local SRC_DIR=$(find "${DOWNLOAD_DIR}/JMBQ" -type d -name "smali_classes*" 2>/dev/null | head -1)
+    local SRC_DIR=$(find "${DOWNLOAD_DIR}/JMBQ01" -type d -name "smali_classes*" 2>/dev/null | head -1)
 
     if [ -z "${SRC_DIR}" ]; then
         # 添加详细的错误信息，显示JMBQ目录结构
         echo "错误: MOD 补丁目录中未找到 smali_classes 目录！"
         echo "JMBQ目录内容:"  
-        ls -la "${DOWNLOAD_DIR}/JMBQ" 2>/dev/null || echo "无法列出目录内容"
+        ls -la "${DOWNLOAD_DIR}/JMBQ01" 2>/dev/null || echo "无法列出目录内容"
         exit 1
     fi
     
