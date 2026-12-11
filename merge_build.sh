@@ -56,7 +56,7 @@ SET_BUNDLE_ID() {
             GAME_BUNDLE_ID="kr.txwy.and.blhx"
             ;;
     esac
-    APK_FILENAME="${GAME_BUNDLE_ID}.apk"
+    NAME="${GAME_BUNDLE_ID}.apk"
     echo "已设置包名为: ${GAME_BUNDLE_ID}"
 }
 
@@ -225,7 +225,10 @@ DOWNLOAD_APK() {
         # 普通APK模式下载逻辑
         APK_FILENAME="${GAME_SERVER}.apk"
         echo "正在下载APK..."
-        curl -L -o "${DOWNLOAD_DIR}/${APK_FILENAME}" "${APK_URL}"
+        curl -L -f -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36" \
+     -e "https://www.bilibili.com/" \
+     -o "${DOWNLOAD_DIR}/${APK_FILENAME}" \
+     "${APK_URL}"
         if [ $? -ne 0 ]; then
             echo "APK下载失败"
             exit 1
